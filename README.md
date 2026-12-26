@@ -13,5 +13,5 @@ Aufbau, Datenformat und Regeln stehen in [CLAUDE.md](CLAUDE.md).
 
 - Klänge (CC0): [VCSL](https://github.com/sgossner/VCSL) (Cajon), [World Percussion](https://github.com/freepats/world-percussion) (Bongos, Darbuka und Conga für die Djembe), [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums) (Schlagzeug)
 - Notensatz: [VexFlow](https://www.vexflow.com) 4.2.5, Schriften Rubik und Dela Gothic One, Lizenzen in `vendor/`
-- „ShuffleFormation“ ist ein Stück von M. A. und nicht frei lizenziert.
+- „ShuffleFormation“ ist ein Stück von M. A. und wird hier mit Erlaubnis veröffentlicht. Die Rechte daran bleiben bei M. A.
 - Sieben Schlagzeug-Beats sind vereinfacht nach einer [Übersicht von Native Instruments](https://www.native-instruments.com/blogs/blog/drum-patterns).

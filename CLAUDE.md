@@ -33,7 +33,7 @@ Handsatzregel aus dem Unterricht: Achtel rechts, Sechzehntel im Wechsel R L.
 
 ## Regeln
 
-- **Keine Schülernamen ins Repo oder auf die Seite.** Die Seite ist öffentlich. Namen gehören nur in das lokal erzeugte Heft (`dist/` ist ignoriert).
+- **Keine Schülernamen ins Repo oder auf die Seite.** Repo und Seite sind öffentlich, das gilt auch für Commit-Texte und Issues. Namen gehören nur in das lokal erzeugte Heft (`dist/` ist ignoriert).
 - Notenfotos nicht einchecken. Unklare Stellen beim Übertragen nachfragen, statt zu raten.
 - Beschreibungen selbst formulieren, keine Texte aus Quellen kopieren.
 - Nur Klänge mit freier Lizenz verwenden und in README und Seitenfuß nennen.
