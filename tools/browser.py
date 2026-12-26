@@ -1,4 +1,4 @@
-"""Gemeinsames für Tests und PDFs: kleiner Webserver für web/ und ein Browser, der VexFlow aus vendor/ lädt."""
+"""Gemeinsames für Tests und PDFs: kleiner Webserver für docs/ und ein Browser, der VexFlow aus vendor/ lädt."""
 import functools
 import http.server
 import threading
@@ -17,7 +17,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 @contextmanager
 def session():
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT / "web"))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT / "docs"))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])

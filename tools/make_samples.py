@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schneidet und mischt web/drums.wav aus den freien Quellsammlungen und trägt die Positionen (SP) in web/index.html ein.
+"""Schneidet und mischt docs/drums.wav aus den freien Quellsammlungen und trägt die Positionen (SP) in docs/index.html ein.
 
 Vorher einmal tools/fetch_samples.sh ausführen. Nur nötig, wenn sich Klänge ändern sollen.
 """
@@ -67,5 +67,5 @@ for s,(g,ns,w,L,db,hp) in KIT.items():
         y=np.where(np.abs(y)>.6,np.sign(y)*(.6+.38*np.tanh((np.abs(y)-.6)/.38)),y);F=np.abs(np.fft.rfft(y,65536))**2;q=np.fft.rfftfreq(65536,1/SR)
         print('kit',s,n,'pk',round(p,2),'Grundton',round(q[F.argmax()]),'Schwerpunkt',round((F*q).sum()/F.sum()))
         idx['kit'][s].append([round(pos/SR,5),round(n_/SR,4)]);sp+=[y,np.zeros(1500)];pos+=n_+1500
-a=np.concatenate(sp);sf.write('web/drums.wav',a,SR,subtype='PCM_16');page=open('web/index.html').read();i=page.index('const SP=');j=page.index(';\n',i)
-open('web/index.html','w').write(page[:i]+'const SP='+json.dumps(idx,separators=(',',':'))+page[j:]);print(len(a)/SR,'s')
+a=np.concatenate(sp);sf.write('docs/drums.wav',a,SR,subtype='PCM_16');page=open('docs/index.html').read();i=page.index('const SP=');j=page.index(';\n',i)
+open('docs/index.html','w').write(page[:i]+'const SP='+json.dumps(idx,separators=(',',':'))+page[j:]);print(len(a)/SR,'s')

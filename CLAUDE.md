@@ -1,11 +1,11 @@
-# Trommel-Rhythmen
+# Trommelheft
 
 Webseite mit Rhythmen, Notenblättern und Übungen für Cajon, Djembe, Bongos und Schlagzeug. Oberfläche, Kommentare und Commits auf Deutsch, Anrede „du“.
 
 ## Aufbau
 
-- `web/index.html`: die ganze Seite (HTML, CSS, JavaScript ohne Framework und ohne Build). `web/drums.wav`: alle Klänge hintereinander, `SP` in der Seite nennt Start und Länge.
-- `tools/build_trainer.py`: baut `dist/Trommel-Trainer.html`, eine einzelne Datei mit E-Drum-Training über Web MIDI.
+- `docs/index.html`: die ganze Seite (HTML, CSS, JavaScript ohne Framework und ohne Build). `docs/drums.wav`: alle Klänge hintereinander, `SP` in der Seite nennt Start und Länge.
+- `tools/build_trainer.py`: baut `dist/Trommelheft-Trainer.html`, eine einzelne Datei mit E-Drum-Training über Web MIDI.
 - `tools/make_pdfs.py`: A4-Notenblätter nach `dist/`. `--heft "Vorname"` erzeugt das persönliche Unterrichtsheft.
 - `tools/fetch_samples.sh`, `tools/make_samples.py`: nur, wenn Klänge neu gemischt werden.
 - `tests/test_app.py`: Browser-Tests, dauern einige Minuten.
@@ -13,12 +13,12 @@ Webseite mit Rhythmen, Notenblättern und Übungen für Cajon, Djembe, Bongos un
 ## Befehle
 
     pip install -r requirements.txt && playwright install chromium
-    python3 -m http.server -d web 8000
+    python3 -m http.server -d docs 8000
     python3 tests/test_app.py
     python3 tools/build_trainer.py
     python3 tools/make_pdfs.py
 
-## Daten in web/index.html
+## Daten in docs/index.html
 
 - `R`: Rhythmen `[Instrument, Name, Stil, Stufe 1-3, Schritte je Schlag, BPM, Muster, Text, Handsatz, solo, feste Hände]`.
   Handtrommeln: ein Zeichen je Schritt, `.` = Pause. Schlagzeug: `kit({H:'x.x.', K:'x...'})`, alle Stimmen gleich lang.
@@ -37,12 +37,16 @@ Handsatzregel aus dem Unterricht: Achtel rechts, Sechzehntel im Wechsel R L.
 - Notenfotos nicht einchecken. Unklare Stellen beim Übertragen nachfragen, statt zu raten.
 - Beschreibungen selbst formulieren, keine Texte aus Quellen kopieren.
 - Nur Klänge mit freier Lizenz verwenden und in README und Seitenfuß nennen.
-- Nach Änderungen an `web/` die Tests laufen lassen und das Notenblatt bei 375 px und 1100 px ansehen.
+- Nach Änderungen an `docs/` die Tests laufen lassen und das Notenblatt bei 375 px und 1100 px ansehen.
 
 ## Veröffentlichung
 
-Die Seite läuft als öffentliches Claude-Artefakt „Trommel-Rhythmen“: https://claude.ai/artifact/VkvCFxZSzt8Leq7s9Fs9L4
-Dieses Artefakt aktualisieren, kein neues anlegen, denn der Link ist verteilt. Dateien: `index.html` und `drums.wav` aus `web/`. Vorher prüfen, ob die veröffentlichte Fassung dem letzten Stand im Repo entspricht. Nur auf Wunsch veröffentlichen.
+Zwei Orte, beide aus `docs/`:
+
+1. **GitHub Pages**, https://flickroll.github.io/trommelheft/, Quelle: Branch `main`, Ordner `/docs`. Jeder Push auf `main` geht sofort live, darum vorher testen. Hier laufen auch E-Drum-Training und `.mid`-Download.
+2. **Claude-Artefakt** „Trommelheft“ (früher „Trommel-Rhythmen“): https://claude.ai/artifact/VkvCFxZSzt8Leq7s9Fs9L4
+
+Dieses Artefakt aktualisieren, kein neues anlegen, denn der Link ist verteilt. Dateien: `index.html` und `drums.wav` aus `docs/`. Vorher prüfen, ob die veröffentlichte Fassung dem letzten Stand im Repo entspricht. Das Artefakt nur auf Wunsch aktualisieren.
 
 Im Artefakt gilt eine Content Security Policy: Skripte nur inline oder von erlaubten CDNs, kein Web MIDI, Downloads nur über `claude.use("downloads")` und nicht als `.mid`. Darum blendet die Seite das E-Drum-Training dort aus (`local`), und MIDI kommt als ZIP.
 

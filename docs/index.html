@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Trommel-Rhythmen</title>
-<meta name="claude:search" content="Interaktive Rhythmus-Sammlung für Cajon, Djembe, Bongos und Schlagzeug. Man hört Rhythmen in einstellbarem Tempo, sieht Schläge und Handsatz im Raster, auf der gezeichneten Trommel und als Notenblatt, kann Muster ändern, speichern und als MIDI laden. Farbige Bühne je Instrument. Auch: Drum-Machine, Step-Sequencer, Percussion-Übungsseite, Groove-Trainer.">
+<title>Trommelheft</title>
+<meta name="claude:search" content="Trommelheft: Interaktive Rhythmus-Sammlung für Cajon, Djembe, Bongos und Schlagzeug. Man hört Rhythmen in einstellbarem Tempo, sieht Schläge und Handsatz im Raster, auf der gezeichneten Trommel und als Notenblatt, kann Muster ändern, speichern und als MIDI laden. Farbige Bühne je Instrument. Auch: Drum-Machine, Step-Sequencer, Percussion-Übungsseite, Groove-Trainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -49,7 +49,7 @@ p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;border:
 @media(min-width:680px){#hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}#pic svg{height:360px}}
 </style>
 <main id="stage"><div class="w">
-<div id="top"><h1>Trommel-Rhythmen</h1><div id="tabs" role="group" aria-label="Instrument"></div></div>
+<div id="top"><h1>Trommelheft</h1><div id="tabs" role="group" aria-label="Instrument"></div></div>
 <div id="hero"><div id="pic"></div><div id="info"><h2 id="name"></h2><p id="meta"></p><p id="desc"></p>
 <div id="go"><button id="play">Abspielen</button><button id="notes" aria-pressed="false">Notenblatt</button><div id="tempo"><button id="slow" aria-label="Langsamer">−</button><input id="bpm" type="range" min="40" max="200" aria-label="Tempo in Schlägen pro Minute"><button id="fast" aria-label="Schneller">+</button><span id="bv"></span></div><label id="loud"><span>Lautstärke</span><input id="vol" type="range" min="0" max="100"><span id="vv"></span></label></div>
 </div></div>
@@ -545,7 +545,7 @@ window.claude?.use?.('downloads').then(d=>{dl=d;$('midi').hidden=!d}).catch(()=>
 async function give(name,files){try{await dl.save({filename:name+'.zip',data:zip(files)});$('mst').textContent='ZIP übergeben. Entpacken und die MIDI-Datei in deine Musiksoftware ziehen.'}
  catch(e){$('mst').textContent=e?.code==='declined'?'Nicht gespeichert.':e?.code==='rate_limited'?'Bitte kurz warten und noch einmal tippen.':'Hier lässt sich nichts speichern. Öffne die Seite im Browser oder am Computer.'}}
 $('mone').onclick=()=>{const n=midName(r.song?{i:r.i,n:SONG.n}:r,bpm);const u=r.song?songMidi(r.i,bpm):one(r,bpm);if(local){saveLocal(n,u);$('mst').textContent=n+' gespeichert.'}else give(n.slice(0,-4),[[n,u]])};
-$('mall').onclick=()=>{const seen={};give('Trommel-Rhythmen MIDI',[...Object.keys(I).map(i=>{const t=tempi.song||SONG.bpm;return[plain(I[i].t)+'/'+midName({i,n:SONG.n},t),songMidi(i,t)]}),...all().filter(x=>!x.song).map(x=>{const t=tempi[x.id]||x.bpm;let n=midName(x,t);if(seen[n])n=n.slice(0,-4)+' '+(++seen[n])+'.mid';else seen[n]=1;return[plain(I[x.i].t)+'/'+n,one(x,t)]})])};
+$('mall').onclick=()=>{const seen={};give('Trommelheft MIDI',[...Object.keys(I).map(i=>{const t=tempi.song||SONG.bpm;return[plain(I[i].t)+'/'+midName({i,n:SONG.n},t),songMidi(i,t)]}),...all().filter(x=>!x.song).map(x=>{const t=tempi[x.id]||x.bpm;let n=midName(x,t);if(seen[n])n=n.slice(0,-4)+' '+(++seen[n])+'.mid';else seen[n]=1;return[plain(I[x.i].t)+'/'+n,one(x,t)]})])};
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();$('play').click()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',all().map(x=>({Instrument:I[x.i].t,Rhythmus:x.n,Herkunft:x.o,Stufe:LV[x.l],BPM:x.bpm,Muster:x.p}))));

@@ -79,7 +79,7 @@ def test_midi_export(browser, url):
 def test_trainer(browser, url):
     subprocess.run([sys.executable, ROOT / "tools/build_trainer.py"], check=True)
     g = new_page(browser, init=FAKE_KIT)
-    g.goto((ROOT / "dist/Trommel-Trainer.html").as_uri() + "#kit", wait_until="domcontentloaded")
+    g.goto((ROOT / "dist/Trommelheft-Trainer.html").as_uri() + "#kit", wait_until="domcontentloaded")
     g.click("#mc")
     g.wait_for_selector("#tb")
     g.click("#o-count")
