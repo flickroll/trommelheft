@@ -43,7 +43,7 @@ Handsatzregel aus dem Unterricht: Achtel rechts, Sechzehntel im Wechsel R L.
 
 Zwei Orte, beide aus `docs/`:
 
-1. **GitHub Pages**, https://flickroll.github.io/trommelheft/, Quelle: Branch `main`, Ordner `/docs`. Jeder Push auf `main` geht sofort live, darum vorher testen. Hier laufen auch E-Drum-Training und `.mid`-Download.
+1. **GitHub Pages**, https://trommelheft.cm-maas.de/, Quelle: Branch `main`, Ordner `/docs`. Die Domain steht in `docs/CNAME`, diese Datei nicht löschen. Jeder Push auf `main` geht sofort live, darum vorher testen. Hier laufen auch E-Drum-Training und `.mid`-Download.
 2. **Claude-Artefakt** „Trommelheft“ (früher „Trommel-Rhythmen“): https://claude.ai/artifact/VkvCFxZSzt8Leq7s9Fs9L4
 
 Dieses Artefakt aktualisieren, kein neues anlegen, denn der Link ist verteilt. Dateien: `index.html` und `drums.wav` aus `docs/`. Vorher prüfen, ob die veröffentlichte Fassung dem letzten Stand im Repo entspricht. Das Artefakt nur auf Wunsch aktualisieren.
@@ -52,6 +52,7 @@ Im Artefakt gilt eine Content Security Policy: Skripte nur inline oder von erlau
 
 ## Offen
 
+- Lizenz für den Code festlegen (Vorschlag MIT, ShuffleFormation ausgenommen)
 - Swing-Regler (Funk, Hip-Hop, House und Drum ’n’ Bass sind im Original leicht verschoben)
 - ShuffleFormation: Takte ab F aus einem unscharfen Foto gelesen, mit dem Blatt vergleichen. Seite 2 fehlt möglicherweise.
 - E-Drum-Training mit echtem TD-27 prüfen, bisher nur simuliert

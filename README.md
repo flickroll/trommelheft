@@ -2,7 +2,7 @@
 
 Interaktive Rhythmus-Sammlung für Cajon, Djembe, Bongos und Schlagzeug: anhören, mitlesen, ändern, als Notenblatt oder MIDI ausgeben und mit E-Drums üben.
 
-- **Öffnen:** https://flickroll.github.io/trommelheft/
+- **Öffnen:** https://trommelheft.cm-maas.de/
 - **Lokal starten:** `python3 -m http.server -d docs 8000`, dann http://localhost:8000 öffnen.
 - **E-Drums:** Am Computer in Chrome, Edge oder Firefox wertet die Seite dein Spiel per USB-MIDI aus (voreingestellt: Roland TD-27).
 - **Trainer als einzelne Datei:** `python3 tools/build_trainer.py`
